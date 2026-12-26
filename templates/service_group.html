@@ -1,0 +1,9 @@
+{% import "service_entry.html" as service_entry %}
+{% macro service_group(service_group, hostname_lookup) %}
+<h2>{{ service_group.title }}</h2>
+<div class="grid-container">
+    {% for service in service_group.services %}
+        {{ service_entry.service_entry(service, hostname_lookup) }}
+    {% endfor %}
+</div>
+{% endmacro %}
