@@ -38,7 +38,7 @@ class Service:
     def icon_url(self) -> str:
         if self.icon:
             return self.icon
-        return "/static/icons/undefined.png"
+        return "/static/icons/undefined.svg"
 
     def all_ports(self) -> list[int]:
         ports: list[int] = []
