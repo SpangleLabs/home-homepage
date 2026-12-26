@@ -12,24 +12,22 @@ body {
 }
 .grid-item {
   box-sizing: border-box;
-  /*width: 25%;*/
-  padding: 20px;
   position: relative;
   display: flex;
   justify-content: center;
-  background-color: blueviolet;
-  border-radius: 20px;
   margin: 5px;
 }
-.grid-item:hover {
-  background-color: lightblue;
-}
 .service-entry {
-  background-color: violet;
+  background-color: #ee82ee;
   border-radius: 15px;
+  border: solid 10px #ce62ce;
   padding: 5px 30px 10px;
   width: 150px;
   display: grid;
+}
+.service-entry:hover {
+  background-color: #ce62ce;
+  border-color: #ee82ee;
 }
 img.service-icon {
   width: 100px;
