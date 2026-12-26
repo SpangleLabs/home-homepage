@@ -84,6 +84,12 @@ class Service:
 
 
 @dataclasses.dataclass
+class ServiceGroup:
+    title: str
+    services: list[Service]
+
+
+@dataclasses.dataclass
 class ServiceData:
     default_hostname: str
     services: list[Service] = dataclasses.field(default_factory=list)
@@ -118,28 +124,37 @@ class ServiceData:
                 all_ports[port] = service
         return port_clashes
 
-    def enabled_by_host(self) -> dict[str, list[Service]]:
-        grouped_services: dict[str, list[Service]] = defaultdict(list)
+    def enabled_by_host(self) -> list[ServiceGroup]:
+        # Group services by local hostname
+        grouped_by_hostname: dict[str, list[Service]] = defaultdict(list)
+        external_services: list[Service] = []
         for service in self.enabled_services():
-            hostname = service.hostname
-            # Set Category title by host
-            if hostname.endswith(".lan"):
-                host_title = f"Services on {hostname}"
+            if service.hostname.endswith(".lan"):
+                grouped_by_hostname[service.hostname].append(service)
             else:
-                host_title = "External services"
-            # Clean that up
-            grouped_services[host_title].append(service)
+                external_services.append(service)
+        # Build the service groups
+        grouped_services: list[ServiceGroup] = []
+        for hostname, services in grouped_by_hostname.items():
+            grouped_services.append(ServiceGroup(f"Services on {hostname}", services))
+        grouped_services.append(ServiceGroup("External services", external_services))
         return grouped_services
 
-    def enabled_by_category(self) -> dict[str, list[Service]]:
-        grouped_services: dict[str, list[Service]] = defaultdict(list)
+    def enabled_by_category(self) -> list[ServiceGroup]:
+        services_by_category: dict[str, list[Service]] = defaultdict(list)
+        uncategorised_services: list[Service] = []
         for service in self.enabled_services():
             categories = service.categories
             if len(categories) == 0:
-                grouped_services["no category"].append(service)
+                uncategorised_services.append(service)
             else:
                 for category in categories:
-                    grouped_services[category].append(service)
+                    services_by_category[category].append(service)
+        # Set up service groups
+        grouped_services: list[ServiceGroup] = []
+        for category, services in services_by_category.items():
+            grouped_services.append(ServiceGroup(category.title(), services))
+        grouped_services.append(ServiceGroup("No category", uncategorised_services))
         return grouped_services
 
 

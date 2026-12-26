@@ -14,10 +14,10 @@
 {% endif %}
 
 
-{% for category, services in services_data.enabled_by_category().items() %}
-<h2>{{ category | title }}</h2>
+{% for service_group in services_data.enabled_by_category() %}
+<h2>{{ service_group.title }}</h2>
 <div class="grid-container">
-    {% for service in services %}
+    {% for service in service_group.services %}
     <div class="grid-item">
         <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
             <div class="service-entry">
@@ -33,10 +33,10 @@
 </div>
 {% endfor %}
 <hr>
-{% for host_title, services in services_data.enabled_by_host().items() %}
-<h2>{{ host_title }}</h2>
+{% for service_group in services_data.enabled_by_host() %}
+<h2>{{ service_group.title }}</h2>
 <div class="grid-container">
-    {% for service in services %}
+    {% for service in service_group.services %}
     <div class="grid-item">
         <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
             <div class="service-entry">
