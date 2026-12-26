@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>Hoard homepage</title>
     <link rel="stylesheet" href="/static/style.css">
+    <script defer src="/static/script.js"></script>
 </head>
 <body>
 {% set port_clashes = services_data.list_port_clashes() %}
@@ -14,14 +15,20 @@
     <!-- No port clashes by the way -->
 {% endif %}
 
+<div id="group-by-form">
+Categorise by: <label><input type="radio" name="group-by" value="category">Category</label> <label><input type="radio" name="group-by" value="hostname">Host</label>
+</div>
 
+<div class="services-grouped-by" data-group-by="category">
 {% for group in services_data.enabled_by_category() %}
     {{ service_group.service_group(group, hostname_lookup) }}
 {% endfor %}
-<hr>
+</div>
+<div class="serviced-grouped-by" data-group-by="hostname">
 {% for group in services_data.enabled_by_host() %}
     {{ service_group.service_group(group, hostname_lookup) }}
 {% endfor %}
+</div>
 
 </body>
 </html>
