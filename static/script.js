@@ -2,27 +2,21 @@
 function parseCookies() {
     const cookieMap = new Map();
     const cookieEntries = document.cookie.split(';');
-    console.log("Read cookie string: " + document.cookie);
     for (const cookieEntry of cookieEntries) {
         if (cookieEntry !== '') {
             const [key, value] = cookieEntry.split("=");
             cookieMap.set(key, value);
         }
     }
-    console.log("Parsed cookie map");
-    console.log(cookieMap);
     return cookieMap;
 }
 
 function writeCookies(cookieMap) {
-    console.log("Writing cookie map");
-    console.log(cookieMap);
     const cookieEntries = [];
     for (const [key, value] of cookieMap) {
         cookieEntries.push(`${key}=${value}`);
     }
     document.cookie = cookieEntries.join(';');
-    console.log("Written cookie string: " + document.cookie)
 }
 
 function setCookie(name, value) {
