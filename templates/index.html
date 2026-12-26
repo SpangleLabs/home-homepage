@@ -1,3 +1,4 @@
+{% import "service_entry.html" as service_entry %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,17 +19,7 @@
 <h2>{{ service_group.title }}</h2>
 <div class="grid-container">
     {% for service in service_group.services %}
-    <div class="grid-item">
-        <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
-            <div class="service-entry">
-                <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
-                <div class="service-details">
-                    <div class="service-name">{{ service.name }}</div>
-                    <div class="service-description">{{ service.description }}</div>
-                </div>
-            </div>
-        </a>
-    </div>
+        {{ service_entry.service_entry(service, hostname_lookup) }}
     {% endfor %}
 </div>
 {% endfor %}
@@ -37,17 +28,7 @@
 <h2>{{ service_group.title }}</h2>
 <div class="grid-container">
     {% for service in service_group.services %}
-    <div class="grid-item">
-        <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
-            <div class="service-entry">
-                <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
-                <div class="service-details">
-                    <div class="service-name">{{ service.name }}</div>
-                    <div class="service-description">{{ service.description }}</div>
-                </div>
-            </div>
-        </a>
-    </div>
+        {{ service_entry.service_entry(service, hostname_lookup) }}
     {% endfor %}
 </div>
 {% endfor %}
