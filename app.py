@@ -67,7 +67,7 @@ class Service:
             port=data.get("port"),
             disabled=data.get("disabled", False),
             path=data.get("path"),
-            hostname=data.get("hostname", "hoard.lan"),
+            hostname=data.get("host", "hoard.lan"),
             metrics=[ServiceMetrics.from_yaml(s, name) for s in data.get("metrics", [])],
         )
 
