@@ -18,7 +18,7 @@
 <div class="grid-container">
     {% for service in services %}
     <div class="grid-item">
-        <a class="service-link" href="{{ service.full_url(services_data.default_hostname) }}">
+        <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
             <div class="service-entry">
                 <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
                 <div class="service-name">{{ service.name }}</div>

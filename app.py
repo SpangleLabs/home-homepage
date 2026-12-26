@@ -1,4 +1,6 @@
 import dataclasses
+import socket
+import urllib.parse
 from collections import defaultdict
 
 import flask
@@ -30,9 +32,9 @@ class Service:
     description: str
     icon: str | None
     port: int | None
+    hostname: str
     disabled: bool = False
     path: str | None = None
-    hostname: str = "hoard.lan"
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
 
     @property
@@ -50,26 +52,31 @@ class Service:
                 ports.append(metric.port)
         return ports
 
-    def full_url(self, default_hostname: str) -> str:
-        base_path = default_hostname
+    def full_url(self, hostname_lookup: dict[str, str]) -> str:
+        base_path = self.hostname
+        if base_path in hostname_lookup:
+            base_path = hostname_lookup[base_path]
         if not base_path.startswith("http"):
             base_path = "http://" + base_path
-        path = ""
+        port_str = ""
+        if self.port:
+            port_str = f":{self.port}"
+        path_str = ""
         if self.path:
-            path = "/" + self.path.lstrip("/")
-        return f"{base_path}:{self.port}{path}"
+            path_str = "/" + self.path.lstrip("/")
+        return f"{base_path}{port_str}{path_str}"
 
     @classmethod
-    def from_yaml(cls, data: dict) -> "Service":
+    def from_yaml(cls, data: dict, default_hostname: str) -> "Service":
         name = data["name"]
         return cls(
             name=name,
             description=data.get("description", ""),
             icon=data.get("icon"),
             port=data.get("port"),
+            hostname=data.get("host", default_hostname),
             disabled=data.get("disabled", False),
             path=data.get("path"),
-            hostname=data.get("host", "hoard.lan"),
             metrics=[ServiceMetrics.from_yaml(s, name) for s in data.get("metrics", [])],
         )
 
@@ -89,7 +96,7 @@ class ServiceData:
         services.extend(self.services)
         services.extend(self.other_ports)
         for metric in self.metrics:
-            faux_service = Service("Metrics: "+metric.name, "Metrics only entry", None, None, metrics=[metric])
+            faux_service = Service("Metrics: "+metric.name, "Metrics only entry", None, None, self.default_hostname, metrics=[metric])
             services.append(faux_service)
         return services
 
@@ -122,12 +129,20 @@ class ServiceData:
             grouped_services[host_title].append(service)
         return grouped_services
 
+    def list_local_hostnames(self) -> list[str]:
+        hostnames: set[str] = set()
+        for service in self.enabled_services():
+            if service.hostname.endswith(".lan"):
+                hostnames.add(service.hostname)
+        return list(hostnames)
+
     @classmethod
     def from_yaml(cls, data: dict) -> "ServiceData":
+        default_hostname = data["default_hostname"]
         return cls(
-            default_hostname=data["default_hostname"],
-            services=[Service.from_yaml(s) for s in data["services"]],
-            other_ports=[Service.from_yaml(s) for s in data["other_ports"]],
+            default_hostname=default_hostname,
+            services=[Service.from_yaml(s, default_hostname) for s in data["services"]],
+            other_ports=[Service.from_yaml(s, default_hostname) for s in data["other_ports"]],
             metrics=[ServiceMetrics.from_yaml(s, None) for s in data["metrics"]],
         )
 
@@ -137,9 +152,22 @@ def display_home():
     with open("services.yaml", "r") as f:
         services_yaml = yaml.safe_load(f)
     services_data = ServiceData.from_yaml(services_yaml)
+    # Check if user is accessing the page by IP
+    hostname_only = urllib.parse.urlparse(flask.request.base_url).hostname
+    access_via_ip = hostname_only.startswith("192.") if hostname_only else False
+    # List the hostnames we might need
+    hostname_lookup = {}
+    if access_via_ip:
+        app.logger.info("User has accessed homepage via IP address")
+        for hostname in services_data.list_local_hostnames():
+            app.logger.info("Looking up hostname: %s", hostname)
+            hostname_lookup[hostname] = socket.gethostbyname(hostname)
+            app.logger.info("IP address for hostname %s is %s", hostname, hostname_lookup[hostname])
+    # Render the page
     return flask.render_template(
         "index.html",
         services_data=services_data,
+        hostname_lookup=hostname_lookup,
     )
 
 
