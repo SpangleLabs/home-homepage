@@ -50,7 +50,8 @@ class Service:
                 ports.append(metric.port)
         return ports
 
-    def full_url(self, base_path: str) -> str:
+    def full_url(self, default_hostname: str) -> str:
+        base_path = default_hostname
         if not base_path.startswith("http"):
             base_path = "http://" + base_path
         path = ""
@@ -75,6 +76,7 @@ class Service:
 
 @dataclasses.dataclass
 class ServiceData:
+    default_hostname: str
     services: list[Service] = dataclasses.field(default_factory=list)
     other_ports: list[Service] = dataclasses.field(default_factory=list)
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
@@ -123,6 +125,7 @@ class ServiceData:
     @classmethod
     def from_yaml(cls, data: dict) -> "ServiceData":
         return cls(
+            default_hostname=data["default_hostname"],
             services=[Service.from_yaml(s) for s in data["services"]],
             other_ports=[Service.from_yaml(s) for s in data["other_ports"]],
             metrics=[ServiceMetrics.from_yaml(s, None) for s in data["metrics"]],
