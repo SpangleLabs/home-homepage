@@ -92,6 +92,7 @@ class ServiceGroup:
 @dataclasses.dataclass
 class ServiceData:
     default_hostname: str
+    category_order: list[str]
     services: list[Service] = dataclasses.field(default_factory=list)
     other_ports: list[Service] = dataclasses.field(default_factory=list)
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
@@ -152,11 +153,17 @@ class ServiceData:
                     services_by_category[category].append(service)
         # Set up service groups
         grouped_services: list[ServiceGroup] = []
+        # First include the ordered categories
+        for category in self.category_order:
+            if category in services_by_category:
+                grouped_services.append(ServiceGroup(category.title(), services_by_category[category]))
+                del services_by_category[category]
+        # Then the remaining unordered categories
         for category, services in services_by_category.items():
             grouped_services.append(ServiceGroup(category.title(), services))
+        # Then uncategorised services
         grouped_services.append(ServiceGroup("No category", uncategorised_services))
         return grouped_services
-
 
     def list_local_hostnames(self) -> list[str]:
         hostnames: set[str] = set()
@@ -170,6 +177,7 @@ class ServiceData:
         default_hostname = data["default_hostname"]
         return cls(
             default_hostname=default_hostname,
+            category_order=data.get("category_order", []),
             services=[Service.from_yaml(s, default_hostname) for s in data["services"]],
             other_ports=[Service.from_yaml(s, default_hostname) for s in data["other_ports"]],
             metrics=[ServiceMetrics.from_yaml(s, None) for s in data["metrics"]],
