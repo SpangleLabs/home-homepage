@@ -1,0 +1,8 @@
+# IntelliJ config
+.idea/
+
+# Services configuration
+services.yaml
+
+# Custom icons
+static/icons/
