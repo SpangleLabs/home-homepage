@@ -1,4 +1,5 @@
 import dataclasses
+import os
 import socket
 import urllib.parse
 from collections import defaultdict
@@ -190,7 +191,8 @@ class ServiceData:
 
 @app.route('/')
 def display_home():
-    with open("services.yaml", "r") as f:
+    services_file_path = os.getenv("SERVICES_YAML", "services.yaml")
+    with open(services_file_path, "r") as f:
         services_yaml = yaml.safe_load(f)
     services_data = ServiceData.from_yaml(services_yaml)
     # Check if user is accessing the page by IP
@@ -213,4 +215,4 @@ def display_home():
 
 
 if __name__ == '__main__':
-    app.run()
+    app.run(host="0.0.0.0")
