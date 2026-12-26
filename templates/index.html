@@ -16,7 +16,7 @@
 <div class="grid-container">
     {% for service in services_data.enabled_services() %}
     <div class="grid-item">
-        <a href="{{ service.full_url("hoard.lan") }}">
+        <a class="service-link" href="{{ service.full_url("hoard.lan") }}">
             <div class="service-entry">
                 <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
                 <div class="service-name">{{ service.name }}</div>

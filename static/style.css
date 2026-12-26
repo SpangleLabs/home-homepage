@@ -16,6 +16,9 @@ body {
   justify-content: center;
   margin: 5px;
 }
+a.service-link {
+  text-decoration: none;
+}
 .service-entry {
   background-color: #ee82ee;
   border-radius: 15px;
