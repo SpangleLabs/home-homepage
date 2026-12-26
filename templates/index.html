@@ -14,7 +14,7 @@
 {% endif %}
 
 <div class="grid-container">
-    {% for service in services_data.services %}
+    {% for service in services_data.enabled_services() %}
     <div class="grid-item">
         <a href="{{ service.full_url("hoard.lan") }}">
             <div class="service-entry">

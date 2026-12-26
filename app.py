@@ -78,6 +78,9 @@ class ServiceData:
     other_ports: list[Service] = dataclasses.field(default_factory=list)
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
 
+    def enabled_services(self) -> list[Service]:
+        return [s for s in self.services if not s.disabled]
+
     def as_services(self) -> list[Service]:
         services: list[Service] = []
         services.extend(self.services)
