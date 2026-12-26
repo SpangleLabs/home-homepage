@@ -83,3 +83,11 @@ img.service-icon {
   display: block;
   color: red;
 }
+.grid-item[data-is-fav="true"] .service-entry .fav-button {
+  display: block;
+  color: yellow;
+}
+.grid-item[data-is-fav="true"] .service-entry .fav-button:hover {
+  display: block;
+  color: red;
+}

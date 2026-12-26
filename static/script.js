@@ -91,19 +91,28 @@ function toggleFavItem(event, favId) {
 }
 
 function displayFavorites() {
+    // Fetch the favs list
     const favs = listFavs();
+    // Mark all service elements as not fav
+    Array.from(document.querySelectorAll("div.grid-item")).forEach((e) => e.dataset.isFav = "false");
+    // If no favs, hide favs list
     if (favs.length === 0) {
         document.getElementById("favs-listing").style.display = "none";
-    } else {
-        document.getElementById("favs-listing").style.display = "block";
-        const favsListingGrid = document.querySelector("#favs-listing .grid-container")
-        favsListingGrid.innerHTML = "";
-        for (const favId of favs) {
-            const serviceElem = document.querySelector(`div.grid-item[data-fav-id="${favId}"]`);
-            if (serviceElem !== null) {
-                const favElem = serviceElem.cloneNode(true);
-                favsListingGrid.appendChild(favElem);
-            }
+        return
+    }
+    // Set favs list visible
+    document.getElementById("favs-listing").style.display = "block";
+    // Populate favs grid
+    const favsListingGrid = document.querySelector("#favs-listing .grid-container")
+    favsListingGrid.innerHTML = "";
+    for (const favId of favs) {
+        const serviceElems = document.querySelectorAll(`div.grid-item[data-fav-id="${favId}"]`);
+        // Mark all these services as favs in their respective grids
+        serviceElems.forEach((e) => e.dataset.isFav = "true");
+        // Add service to the favs grid
+        if (serviceElems.length !== 0) {
+            const favElem = serviceElems[0].cloneNode(true);
+            favsListingGrid.appendChild(favElem);
         }
     }
 }
