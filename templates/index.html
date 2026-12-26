@@ -28,7 +28,7 @@ Categorise by: <label><input type="radio" name="group-by" value="category">Categ
     {{ service_group.service_group(group, hostname_lookup) }}
 {% endfor %}
 </div>
-<div class="serviced-grouped-by" data-group-by="hostname">
+<div class="services-grouped-by" data-group-by="hostname">
 {% for group in services_data.enabled_by_host() %}
     {{ service_group.service_group(group, hostname_lookup) }}
 {% endfor %}
