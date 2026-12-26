@@ -26,12 +26,19 @@ class ServiceMetrics:
 @dataclasses.dataclass
 class Service:
     name: str
-    icon: str
+    description: str
+    icon: str | None
     port: int | None
     disabled: bool = False
     path: str | None = None
     hostname: str = "hoard.lan"
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
+
+    @property
+    def icon_url(self) -> str:
+        if self.icon:
+            return self.icon
+        return "/static/icons/undefined.png"
 
     def full_url(self, base_path: str) -> str:
         if not base_path.startswith("http"):
@@ -46,7 +53,8 @@ class Service:
         name = data["name"]
         return cls(
             name=name,
-            icon=data.get("icon", ""),
+            description=data.get("description", ""),
+            icon=data.get("icon"),
             port=data.get("port"),
             disabled=data.get("disabled", False),
             path=data.get("path"),
