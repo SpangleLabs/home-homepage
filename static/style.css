@@ -18,14 +18,39 @@ body {
   display: flex;
   justify-content: center;
   background-color: blueviolet;
+  border-radius: 20px;
+  margin: 5px;
+}
+.grid-item:hover {
+  background-color: lightblue;
 }
 .service-entry {
   background-color: violet;
   border-radius: 15px;
-  padding: 30px;
+  padding: 5px 30px 10px;
+  width: 150px;
+  display: grid;
 }
-img{
-    width: 150px;
-    height: 150px;
-    cursor: pointer;
+img.service-icon {
+  width: 100px;
+  height: 100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.service-name {
+  font-size: 1rem;
+  font-weight: bold;
+  color: darkslategray;
+  max-width: 150px;
+  height: 2rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.service-description {
+  font-size: 1rem;
+  color: slategray;
+  max-width: 150px;
+  height: 2rem;
+  margin-left: auto;
+  margin-right: auto;
 }

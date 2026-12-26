@@ -11,7 +11,7 @@
     {% for service in services_data.services %}
     <div class="grid-item">
         <div class="service-entry">
-            <img alt="" src="https://cdn1.iconfinder.com/data/icons/industrial-and-construction-2-1/129/132-512.png">
+            <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
             <div class="service-name">{{ service.name }}</div>
             <div class="service-description">{{ service.description }}</div>
         </div>
