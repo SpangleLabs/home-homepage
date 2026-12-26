@@ -6,6 +6,12 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+{% set port_clashes = services_data.list_port_clashes() %}
+{% if port_clashes | length > 0 %}
+    Warning: Port clashes for ports: {{ port_clashes.keys() }}
+{% else %}
+    <!-- No port clashes by the way -->
+{% endif %}
 
 <div class="grid-container">
     {% for service in services_data.services %}

@@ -40,6 +40,15 @@ class Service:
             return self.icon
         return "/static/icons/undefined.png"
 
+    def all_ports(self) -> list[int]:
+        ports: list[int] = []
+        if self.port:
+            ports.append(self.port)
+        for metric in self.metrics:
+            if metric.port:
+                ports.append(metric.port)
+        return ports
+
     def full_url(self, base_path: str) -> str:
         if not base_path.startswith("http"):
             base_path = "http://" + base_path
@@ -68,6 +77,31 @@ class ServiceData:
     services: list[Service] = dataclasses.field(default_factory=list)
     other_ports: list[Service] = dataclasses.field(default_factory=list)
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
+
+    def as_services(self) -> list[Service]:
+        services: list[Service] = []
+        services.extend(self.services)
+        services.extend(self.other_ports)
+        for metric in self.metrics:
+            faux_service = Service("Metrics: "+metric.name, "Metrics only entry", None, None, metrics=[metric])
+            services.append(faux_service)
+        return services
+
+    def list_port_clashes(self) -> dict[int, list[Service]]:
+        all_ports: dict[int, Service] = {}
+        port_clashes: dict[int, list[Service]] = {}
+        for service in self.as_services():
+            for port in service.all_ports():
+                # Check if port already in use
+                if port in all_ports:
+                    # Add the existing service to port clashes if it's not there
+                    if port not in port_clashes:
+                        port_clashes[port] = [all_ports[port]]
+                    # Add this service to clashes
+                    port_clashes[port].append(service)
+                # Now add the service to all ports list
+                all_ports[port] = service
+        return port_clashes
 
     @classmethod
     def from_yaml(cls, data: dict) -> "ServiceData":
