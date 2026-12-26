@@ -1,5 +1,7 @@
 body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background-color: rgb(68, 68, 90);
+  color: rgb(237,238,239);
 }
 
 .grid-container {
@@ -20,16 +22,15 @@ a.service-link {
   text-decoration: none;
 }
 .service-entry {
-  background-color: #ee82ee;
+  background-color: rgb(183, 189, 198);
   border-radius: 15px;
-  border: solid 10px #ce62ce;
+  border: solid 10px rgb(142, 117, 188);
   padding: 5px 30px 10px;
   width: 150px;
   display: grid;
 }
 .service-entry:hover {
-  background-color: #ce62ce;
-  border-color: #ee82ee;
+  border-color: rgb(160, 189, 116);
 }
 img.service-icon {
   width: 100px;
