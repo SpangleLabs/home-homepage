@@ -1,0 +1,28 @@
+
+.grid-container {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.grid-item {
+  box-sizing: border-box;
+  /*width: 25%;*/
+  padding: 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background-color: blueviolet;
+}
+.service-entry {
+  background-color: violet;
+  border-radius: 15px;
+  padding: 30px;
+}
+img{
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+}

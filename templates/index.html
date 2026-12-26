@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hoard homepage</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="grid-container">
+    {% for service in services_data.services %}
+    <div class="grid-item">
+        <div class="service-entry">
+            <img alt="" src="https://cdn1.iconfinder.com/data/icons/industrial-and-construction-2-1/129/132-512.png">
+            <div class="service-name">{{ service.name }}</div>
+            <div class="service-description">{{ service.description }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
