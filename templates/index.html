@@ -18,7 +18,11 @@
 <div id="group-by-form">
 Categorise by: <label><input type="radio" name="group-by" value="category">Category</label> <label><input type="radio" name="group-by" value="hostname">Host</label>
 </div>
-
+<div id="favs-listing">
+    <h2>Favorites</h2>
+    <div class="grid-container">
+    </div>
+</div>
 <div class="services-grouped-by" data-group-by="category">
 {% for group in services_data.enabled_by_category() %}
     {{ service_group.service_group(group, hostname_lookup) }}

@@ -39,6 +39,10 @@ class Service:
     categories: list[str] = dataclasses.field(default_factory=list)
 
     @property
+    def fav_id(self) -> str:
+        return self.name.lower().strip().replace(",", "").replace(";","").replace("=","-").replace(" ", "-")
+
+    @property
     def icon_url(self) -> str:
         if self.icon:
             return self.icon
