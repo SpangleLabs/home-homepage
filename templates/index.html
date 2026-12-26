@@ -13,8 +13,10 @@
     <!-- No port clashes by the way -->
 {% endif %}
 
+{% for host_title, services in services_data.enabled_by_host().items() %}
+<h2>{{ host_title }}</h2>
 <div class="grid-container">
-    {% for service in services_data.enabled_services() %}
+    {% for service in services %}
     <div class="grid-item">
         <a class="service-link" href="{{ service.full_url("hoard.lan") }}">
             <div class="service-entry">
@@ -26,6 +28,7 @@
     </div>
     {% endfor %}
 </div>
+{% endfor %}
 
 </body>
 </html>

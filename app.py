@@ -1,4 +1,5 @@
 import dataclasses
+from collections import defaultdict
 
 import flask
 import yaml
@@ -105,6 +106,19 @@ class ServiceData:
                 # Now add the service to all ports list
                 all_ports[port] = service
         return port_clashes
+
+    def enabled_by_host(self) -> dict[str, list[Service]]:
+        grouped_services: dict[str, list[Service]] = defaultdict(list)
+        for service in self.enabled_services():
+            hostname = service.hostname
+            # Set Category title by host
+            if hostname.endswith(".lan"):
+                host_title = f"Services on {hostname}"
+            else:
+                host_title = "External services"
+            # Clean that up
+            grouped_services[host_title].append(service)
+        return grouped_services
 
     @classmethod
     def from_yaml(cls, data: dict) -> "ServiceData":
