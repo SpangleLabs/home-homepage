@@ -25,33 +25,31 @@ a.service-link {
   background-color: rgb(183, 189, 198);
   border-radius: 15px;
   border: solid 10px rgb(142, 117, 188);
-  padding: 5px 30px 10px;
-  width: 150px;
-  display: grid;
+  padding: 5px;
+  width: 220px;
+  display: flex;
 }
 .service-entry:hover {
   border-color: rgb(160, 189, 116);
 }
 img.service-icon {
-  width: 100px;
-  height: 100px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 70px;
+  height: 70px;
+}
+.service-details {
+  width: 150px;
+  padding: 5px;
 }
 .service-name {
   font-size: 1rem;
   font-weight: bold;
   color: darkslategray;
   max-width: 150px;
-  height: 2rem;
-  margin-left: auto;
-  margin-right: auto;
+  height: 1.5rem;
 }
 .service-description {
-  font-size: 1rem;
+  font-size: 0.8rem;
   color: slategray;
   max-width: 150px;
   height: 2rem;
-  margin-left: auto;
-  margin-right: auto;
 }

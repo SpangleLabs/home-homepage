@@ -21,8 +21,10 @@
         <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
             <div class="service-entry">
                 <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
-                <div class="service-name">{{ service.name }}</div>
-                <div class="service-description">{{ service.description }}</div>
+                <div class="service-details">
+                    <div class="service-name">{{ service.name }}</div>
+                    <div class="service-description">{{ service.description }}</div>
+                </div>
             </div>
         </a>
     </div>
