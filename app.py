@@ -198,11 +198,14 @@ def display_home():
     # Check if user is accessing the page by IP
     hostname_only = urllib.parse.urlparse(flask.request.base_url).hostname
     access_via_ip = hostname_only.startswith("192.") if hostname_only else False
+    local_hostnames = services_data.list_local_hostnames()
+    if hostname_only not in local_hostnames and f"{hostname_only}.lan" in local_hostnames:
+        flask.redirect(f"http://{hostname_only}.lan")
     # List the hostnames we might need
     hostname_lookup = {}
     if access_via_ip:
         app.logger.info("User has accessed homepage via IP address")
-        for hostname in services_data.list_local_hostnames():
+        for hostname in local_hostnames:
             app.logger.info("Looking up hostname: %s", hostname)
             hostname_lookup[hostname] = socket.gethostbyname(hostname)
             app.logger.info("IP address for hostname %s is %s", hostname, hostname_lookup[hostname])
