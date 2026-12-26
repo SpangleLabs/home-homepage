@@ -36,6 +36,7 @@ class Service:
     disabled: bool = False
     path: str | None = None
     metrics: list[ServiceMetrics] = dataclasses.field(default_factory=list)
+    categories: list[str] = dataclasses.field(default_factory=list)
 
     @property
     def icon_url(self) -> str:
@@ -78,6 +79,7 @@ class Service:
             disabled=data.get("disabled", False),
             path=data.get("path"),
             metrics=[ServiceMetrics.from_yaml(s, name) for s in data.get("metrics", [])],
+            categories=data.get("categories", []),
         )
 
 
@@ -128,6 +130,18 @@ class ServiceData:
             # Clean that up
             grouped_services[host_title].append(service)
         return grouped_services
+
+    def enabled_by_category(self) -> dict[str, list[Service]]:
+        grouped_services: dict[str, list[Service]] = defaultdict(list)
+        for service in self.enabled_services():
+            categories = service.categories
+            if len(categories) == 0:
+                grouped_services["no category"].append(service)
+            else:
+                for category in categories:
+                    grouped_services[category].append(service)
+        return grouped_services
+
 
     def list_local_hostnames(self) -> list[str]:
         hostnames: set[str] = set()

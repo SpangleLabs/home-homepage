@@ -13,6 +13,26 @@
     <!-- No port clashes by the way -->
 {% endif %}
 
+
+{% for category, services in services_data.enabled_by_category().items() %}
+<h2>{{ category | title }}</h2>
+<div class="grid-container">
+    {% for service in services %}
+    <div class="grid-item">
+        <a class="service-link" href="{{ service.full_url(hostname_lookup) }}">
+            <div class="service-entry">
+                <img class="service-icon" alt="Icon for {{ service.name }}" src="{{ service.icon_url }}">
+                <div class="service-details">
+                    <div class="service-name">{{ service.name }}</div>
+                    <div class="service-description">{{ service.description }}</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+<hr>
 {% for host_title, services in services_data.enabled_by_host().items() %}
 <h2>{{ host_title }}</h2>
 <div class="grid-container">
